@@ -83,9 +83,16 @@ export class InkbirdIbbqThermometer extends TemperatureDevice {
     this.connect();
   }
 
+  /**
+   * Matches the classic iBBQ/xBBQ protocol only. The newer "BW" series
+   * (IBBQ-4BW and siblings) carries iBBQ branding but speaks a different
+   * protocol on a different service, so it is excluded here and handled by
+   * InkbirdIbbq4bwThermometer instead (#1219).
+   */
   public static test(device: any): boolean {
     if (!device?.name) return false;
     const lower = device.name.toLowerCase();
+    if (lower.includes('bw')) return false;
     return lower.includes('ibbq') || lower.includes('xbbq');
   }
 

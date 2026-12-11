@@ -51,6 +51,7 @@ import { EurekaPrecisaScale } from '../../classes/devices/eurekaPrecisaScale';
 import { FelicitaScale } from '../../classes/devices/felicitaScale';
 import { FutulaScale } from '../../classes/devices/futulaScale';
 import { GeisingerThermometer } from '../../classes/devices/geisingerThermometer';
+import { InkbirdIbbq4bwThermometer } from '../../classes/devices/inkbirdIbbq4bwThermometer';
 import { InkbirdIbbqThermometer } from '../../classes/devices/inkbirdIbbqThermometer';
 import { InkbirdIht2pbThermometer } from '../../classes/devices/inkbirdIht2pbThermometer';
 import { InkbirdInt11IBThermometer } from '../../classes/devices/inkbirdInt11IBThermometer';
@@ -535,6 +536,7 @@ export class CoffeeBluetoothDevicesService {
             InkbirdInt11IBThermometer.test(scanDevice) ||
             InkbirdInt11PBThermometer.test(scanDevice) ||
             InkbirdIht2pbThermometer.test(scanDevice) ||
+            InkbirdIbbq4bwThermometer.test(scanDevice) ||
             InkbirdIbbqThermometer.test(scanDevice) ||
             InkbirdTnt11BThermometer.test(scanDevice)
           ) {
@@ -917,6 +919,12 @@ export class CoffeeBluetoothDevicesService {
       return {
         id: deviceTemperature.id,
         type: TemperatureType.INKBIRD_IHT2PB,
+      };
+    } else if (InkbirdIbbq4bwThermometer.test(deviceTemperature)) {
+      this.logger.log('BleManager - We found an INKBIRD iBBQ BW device ');
+      return {
+        id: deviceTemperature.id,
+        type: TemperatureType.INKBIRD_IBBQ4BW,
       };
     } else if (InkbirdIbbqThermometer.test(deviceTemperature)) {
       this.logger.log('BleManager - We found an INKBIRD iBBQ device ');

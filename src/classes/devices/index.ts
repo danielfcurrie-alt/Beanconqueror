@@ -21,6 +21,7 @@ import { EurekaPrecisaScale } from './eurekaPrecisaScale';
 import { FelicitaScale } from './felicitaScale';
 import { FutulaScale } from './futulaScale';
 import { GeisingerThermometer } from './geisingerThermometer';
+import { InkbirdIbbq4bwThermometer } from './inkbirdIbbq4bwThermometer';
 import { InkbirdIbbqThermometer } from './inkbirdIbbqThermometer';
 import { InkbirdIht2pbThermometer } from './inkbirdIht2pbThermometer';
 import { InkbirdInt11IBThermometer } from './inkbirdInt11IBThermometer';
@@ -164,6 +165,8 @@ export function makeTemperatureDevice(
       return new InkbirdIht2pbThermometer(data);
     case TemperatureType.INKBIRD_IBBQ:
       return new InkbirdIbbqThermometer(data);
+    case TemperatureType.INKBIRD_IBBQ4BW:
+      return new InkbirdIbbq4bwThermometer(data);
     case TemperatureType.INKBIRD_TNT11B:
       return new InkbirdTnt11BThermometer(data);
     default:
